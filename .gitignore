@@ -1,0 +1,30 @@
+#directie to prevent pushing node modules starting from the current directory and its children sun folders
+node_modules/
+# Ignore log files
+*.log
+# Ignore environment variable files
+.env
+.env.local
+.env.*.local
+# Ignore build output directories
+dist/
+build/
+out/
+# Ignore temporary files
+*.tmp
+*.temp
+# Ignore IDE specific files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+# Ignore OS generated files
+.DS_Store
+Thumbs.db
+# Ignore test coverage reports
+coverage/
+.nyc_output/
+# Ignore package lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

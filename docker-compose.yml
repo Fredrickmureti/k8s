@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: ./task-manager-frontend
+      dockerfile: Dockerfile
+    container_name: task_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: always
+
+  backend:
+    build:
+      context: ./task-manager-backend
+      dockerfile: Dockerfile
+    container_name: task_backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - PGUSER=postgres
+      - PGPASSWORD=postgres
+      - PGHOST=postgres_db
+      - PGPORT=5432
+      - PGDATABASE=tasks_db
+    depends_on:
+      - postgres_db
+    volumes:
+      - ./task-manager-backend:/app
+    restart: always
+    command: npm run dev
+
+  postgres_db:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tasks_db
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./task-manager-backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+volumes:
+  pg_data:

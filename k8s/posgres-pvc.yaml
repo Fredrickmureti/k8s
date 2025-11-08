@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim # we  want to create a PersistentVolumeClaim  
+metadata: # metadata section to define the name and namespace of the PVC
+  name: posgres-pvc # name of the PVC
+  namespace: task-manager # namespace where the PVC will be created
+
+spec: #specification of the PVC
+  accessModes:
+    - ReadWriteOnce # access mode for the PVC
+  resources: # resource requests for the PVC
+    requests: # resource requests section
+      storage: 1Gi # amount of storage requested for the PVC

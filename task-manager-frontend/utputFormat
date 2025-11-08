@@ -1,0 +1,21 @@
+HTTP/1.1 500 Internal Server Error
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Security-Policy: default-src 'none'
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 953
+Date: Fri, 07 Nov 2025 13:22:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>TypeError: Cannot destructure property &#39;title&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at /app/server.js:28:12<br> &nbsp; &nbsp;at Layer.handleRequest (/app/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at next (/app/node_modules/router/lib/route.js:157:13)<br> &nbsp; &nbsp;at Route.dispatch (/app/node_modules/router/lib/route.js:117:3)<br> &nbsp; &nbsp;at handle (/app/node_modules/router/index.js:435:11)<br> &nbsp; &nbsp;at Layer.handleRequest (/app/node_modules/router/lib/layer.js:152:17)<br> &nbsp; &nbsp;at /app/node_modules/router/index.js:295:15<br> &nbsp; &nbsp;at processParams (/app/node_modules/router/index.js:582:12)<br> &nbsp; &nbsp;at next (/app/node_modules/router/index.js:291:5)<br> &nbsp; &nbsp;at jsonParser (/app/node_modules/body-parser/lib/types/json.js:100:7)</pre>
+</body>
+</html>
